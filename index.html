@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bipul Bhandari | Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #080d1a;
+            color: #ffffff;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(8, 13, 26, 0.9);
+            backdrop-filter: blur(12px);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #00d9ff;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            margin-left: 25px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #00d9ff;
+        }
+
+        section {
+            padding: 100px 8%;
+            min-height: 100vh;
+        }
+
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-text {
+            max-width: 650px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 6vw, 70px);
+            margin: 20px 0;
+        }
+
+        .hero h1 span {
+            color: #00d9ff;
+        }
+
+        .hero p {
+            color: #aab4c8;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        .hero h3 {
+            color: #00d9ff;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 30px;
+            background: #00d9ff;
+            color: #080d1a;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px #00d9ff66;
+        }
+
+        .hero-circle {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00d9ff, #635bff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 100px;
+            font-weight: bold;
+            color: #080d1a;
+            box-shadow: 0 0 60px #00d9ff33;
+        }
+
+        .heading {
+            text-align: center;
+            font-size: 40px;
+            margin-bottom: 50px;
+        }
+
+        .heading span {
+            color: #00d9ff;
+        }
+
+        .about {
+            background: #0d1425;
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            color: #aab4c8;
+            line-height: 2;
+            font-size: 18px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #111b30;
+            padding: 35px;
+            border-radius: 15px;
+            border: 1px solid #1e2b45;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #00d9ff;
+        }
+
+        .card h3 {
+            color: #00d9ff;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .card p {
+            color: #aab4c8;
+            line-height: 1.7;
+        }
+
+        .contact {
+            background: #0d1425;
+            text-align: center;
+        }
+
+        .contact p {
+            color: #aab4c8;
+            margin: 20px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #080d1a;
+            color: #aab4c8;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.8s;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 18px 5%;
+            }
+
+            nav a {
+                margin-left: 10px;
+                font-size: 13px;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .hero-circle {
+                width: 200px;
+                height: 200px;
+                font-size: 65px;
+            }
+
+            section {
+                padding: 100px 6%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Bipul.</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+
+    <div class="hero-text reveal">
+        <h3>Hello, I'm</h3>
+        <h1>Bipul <span>Bhandari</span></h1>
+
+        <h3>BCA Student | Future Developer</h3>
+
+        <p>
+            I'm a passionate computer science student who loves technology,
+            programming, and creating amazing digital experiences.
+            I'm learning new things every day and building my future in IT.
+        </p>
+
+        <a href="#about" class="btn">Explore My Portfolio</a>
+    </div>
+
+    <div class="hero-circle reveal">
+        BB
+    </div>
+
+</section>
+
+<section class="about" id="about">
+
+    <h2 class="heading">About <span>Me</span></h2>
+
+    <div class="about-content reveal">
+        <p>
+            My name is Bipul Bhandari. I am currently pursuing
+            a Bachelor of Computer Applications (BCA) at
+            Chitwan College of Technology, Nepal.
+            <br><br>
+            I am interested in web development, programming,
+            technology, and artificial intelligence.
+            My goal is to become a skilled IT professional
+            and create useful digital solutions.
+        </p>
+    </div>
+
+</section>
+
+<section id="skills">
+
+    <h2 class="heading">My <span>Skills</span></h2>
+
+    <div class="cards">
+
+        <div class="card reveal">
+            <h3>HTML</h3>
+            <p>Learning to create the structure of modern websites.</p>
+        </div>
+
+        <div class="card reveal">
+            <h3>CSS</h3>
+            <p>Designing beautiful, responsive, and stylish web pages.</p>
+        </div>
+
+        <div class="card reveal">
+            <h3>C Programming</h3>
+            <p>Building programming fundamentals and logical thinking.</p>
+        </div>
+
+        <div class="card reveal">
+            <h3>JavaScript</h3>
+            <p>Learning to make websites interactive and dynamic.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="about" id="projects">
+
+    <h2 class="heading">My <span>Projects</span></h2>
+
+    <div class="cards">
+
+        <div class="card reveal">
+            <h3>Personal Portfolio</h3>
+            <p>A personal website to showcase my education, skills, and projects.</p>
+        </div>
+
+        <div class="card reveal">
+            <h3>C Programming</h3>
+            <p>Basic programming exercises using loops, functions, and arrays.</p>
+        </div>
+
+        <div class="card reveal">
+            <h3>Future Projects</h3>
+            <p>I'm working toward creating more advanced websites and applications.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="contact" id="contact">
+
+    <h2 class="heading">Contact <span>Me</span></h2>
+
+    <div class="reveal">
+        <p>Have a project or an idea? Let's connect!</p>
+
+        <a href="mailto:your@email.com" class="btn">
+            Email Me
+        </a>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Bipul Bhandari | Personal Portfolio</p>
+    <p>Designed with HTML, CSS & JavaScript</p>
+</footer>
+
+<script>
+    const reveals = document.querySelectorAll(".reveal");
+
+    function revealElements() {
+        reveals.forEach(element => {
+            const position = element.getBoundingClientRect().top;
+
+            if (position < window.innerHeight - 100) {
+                element.classList.add("active");
+            }
+        });
+    }
+
+    window.addEventListener("scroll", revealElements);
+    revealElements();
+</script>
+
+</body>
+</html>
