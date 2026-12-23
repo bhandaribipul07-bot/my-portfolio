@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nitya's Challenge 💗</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background: #fff0f5;
+    color: #643b52;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 10% 20%, #ffd6e7 0, transparent 30%),
+        radial-gradient(circle at 90% 80%, #ffc4dd 0, transparent 30%),
+        linear-gradient(135deg, #fff0f5, #ffe1ee);
+    z-index: -2;
+}
+
+.heart {
+    position: fixed;
+    bottom: -50px;
+    font-size: 24px;
+    opacity: .4;
+    animation: float 10s linear infinite;
+    pointer-events: none;
+    z-index: -1;
+}
+
+@keyframes float {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 30px 20px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    animation: appear .6s ease;
+}
+
+.screen.active {
+    display: flex;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    width: 100%;
+    max-width: 520px;
+    padding: 40px 28px;
+    background: rgba(255,255,255,.75);
+    border: 1px solid white;
+    border-radius: 30px;
+    box-shadow: 0 20px 60px #e99cbb35;
+    backdrop-filter: blur(15px);
+}
+
+.sticker {
+    font-size: 65px;
+    margin-bottom: 15px;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    50% { transform: translateY(-8px); }
+}
+
+h1 {
+    font-size: clamp(27px, 5vw, 38px);
+    color: #d94f87;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #bd4f7c;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.small {
+    color: #a77d91;
+    font-size: 13px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+    min-height: 55px;
+}
+
+button {
+    border: none;
+    border-radius: 50px;
+    padding: 15px 32px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:hover {
+    transform: scale(1.06);
+}
+
+.yes {
+    background: #ed6da5;
+    color: white;
+    box-shadow: 0 6px 20px #ed6da555;
+}
+
+.no {
+    background: white;
+    color: #bd4f7c;
+    border: 2px solid #f6b7d2;
+}
+
+.runaway {
+    position: relative;
+}
+
+.quiz-option {
+    width: 100%;
+    margin: 8px 0;
+    background: white;
+    color: #a34b77;
+    border: 2px solid #f5c5d9;
+    padding: 16px;
+    border-radius: 16px;
+}
+
+.quiz-option:hover {
+    background: #ffe2ef;
+}
+
+.error {
+    display: none;
+    background: #fff0f3;
+    color: #d54f74;
+    padding: 15px;
+    border-radius: 15px;
+    margin-top: 20px;
+    font-weight: bold;
+    animation: appear .3s;
+}
+
+.next {
+    display: none;
+    margin-top: 20px;
+}
+
+.progress {
+    font-size: 13px;
+    color: #ba7594;
+    margin-bottom: 20px;
+}
+
+.final {
+    font-size: 20px;
+    font-weight: bold;
+    color: #d94f87;
+}
+
+.dare {
+    background: #ffe4f0;
+    padding: 20px;
+    border-radius: 20px;
+    margin: 20px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="heart" style="left:10%;animation-delay:0s">💗</div>
+<div class="heart" style="left:30%;animation-delay:3s">🌸</div>
+<div class="heart" style="left:60%;animation-delay:1s">💕</div>
+<div class="heart" style="left:85%;animation-delay:5s">✨</div>
+
+<!-- PAGE 1 -->
+<section class="screen active" id="page1">
+<div class="card">
+    <div class="sticker">🐻💗🐰</div>
+    <p class="small">A VERY IMPORTANT QUESTION FOR NITYA</p>
+    <h1>Do you agree with Bipul? 🥺</h1>
+    <p>Think carefully before answering...</p>
+
+    <div class="buttons" id="buttons1">
+        <button class="yes runaway" id="yes1">YES 💗</button>
+        <button class="no" onclick="go(2)">NO 😒</button>
+    </div>
+    <p class="small">There is definitely no correct answer here.</p>
+</div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="screen" id="page2">
+<div class="card">
+    <div class="sticker">🐱🌷</div>
+    <p class="small">QUESTION NUMBER 2</p>
+    <h1>Do you think Bipul is a good-looking guy? 😎</h1>
+    <p>Be honest, Nitya!</p>
+
+    <div class="buttons" id="buttons2">
+        <button class="yes" onclick="go(3)">YES 😍</button>
+        <button class="no runaway" id="no2">NO 🤡</button>
+    </div>
+</div>
+</section>
+
+<!-- QUIZ -->
+<section class="screen" id="page3">
+<div class="card">
+    <div class="sticker">🎀🐼</div>
+    <h1>How Well Do You Know Bipul?</h1>
+    <p>Let's see if you actually know your guy! 💗</p>
+    <button class="yes" onclick="startQuiz()">START QUIZ ✨</button>
+</div>
+</section>
+
+<section class="screen" id="quiz">
+<div class="card">
+    <div class="sticker" id="quizSticker">🐰</div>
+    <p class="progress" id="progress">QUESTION 1 OF 5</p>
+    <h2 id="question">What is Bipul's favourite food?</h2>
+    <div id="options"></div>
+
+    <div class="error" id="error">
+        ❌ WRONG ANSWER!<br>
+        Even if you picked the right one. 😂
+    </div>
+
+    <button class="yes next" id="next" onclick="nextQuestion()">
+        NEXT QUESTION 💗
+    </button>
+</div>
+</section>
+
+<!-- FINAL -->
+<section class="screen" id="final">
+<div class="card">
+    <div class="sticker">😭🐻💗</div>
+    <h1>SHOOOOO!!</h1>
+    <p class="final">
+        You don't know Bipul very well! 😂
+    </p>
+    <p>
+        You failed this very serious examination.
+        Your punishment has officially arrived.
+    </p>
+
+    <div class="dare">
+        <h2>🎀 YOUR DARE 🎀</h2>
+        <p>
+            Send Bipul a cute voice message saying
+            "You're actually a little handsome and
+            I kinda like you" 💗
+        </p>
+        <p class="small">Dare assigned by Bipul Bhandari himself.</p>
+    </div>
+
+    <button class="yes" onclick="go(7)">
+        OKAY I ACCEPT 😭
+    </button>
+</div>
+</section>
+
+<!-- LAST PAGE -->
+<section class="screen" id="page7">
+<div class="card">
+    <div class="sticker">💌🐻🌷</div>
+    <h1>Hehehe, got you! 💗</h1>
+    <p>
+        Nitya, you may have failed the quiz,
+        but don't worry.
+    </p>
+    <p>
+        You are still my favourite person.
+        And this whole website was just made
+        to make you smile. 🥺
+    </p>
+    <h2>From Bipul ❤️</h2>
+    <p class="small">Made with love, just for you.</p>
+</div>
+</section>
+
+<script>
+function go(number) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById(
+        number === 7 ? "page7" : "page" + number
+    ).classList.add("active");
+
+    window.scrollTo(0, 0);
+}
+
+// RUNAWAY YES BUTTON ON FIRST PAGE
+const yes1 = document.getElementById("yes1");
+const buttons1 = document.getElementById("buttons1");
+
+function moveYes() {
+    yes1.style.position = "fixed";
+
+    let maxX = window.innerWidth - yes1.offsetWidth - 20;
+    let maxY = window.innerHeight - yes1.offsetHeight - 20;
+
+    yes1.style.left = Math.random() * maxX + "px";
+    yes1.style.top = Math.random() * maxY + "px";
+}
+
+yes1.addEventListener("mouseenter", moveYes);
+yes1.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveYes();
+});
+
+// RUNAWAY NO BUTTON ON PAGE 2
+const no2 = document.getElementById("no2");
+
+function moveNo() {
+    no2.style.position = "fixed";
+
+    let maxX = window.innerWidth - no2.offsetWidth - 20;
+    let maxY = window.innerHeight - no2.offsetHeight - 20;
+
+    no2.style.left = Math.random() * maxX + "px";
+    no2.style.top = Math.random() * maxY + "px";
+}
+
+no2.addEventListener("mouseenter", moveNo);
+no2.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveNo();
+});
+
+// QUIZ QUESTIONS
+const questions = [
+    {
+        q: "What is Bipul's favourite food? 🍜",
+        options: ["Momo 🥟", "Keema Noodles 🍜"]
+    },
+    {
+        q: "When is Bipul's birthday? 🎂",
+        options: ["September 9 🎉", "December 25 🎄"]
+    },
+    {
+        q: "What is Bipul studying? 🎓",
+        options: ["BCA 💻", "MBBS 🩺"]
+    },
+    {
+        q: "Which sport does Bipul like? ⚽",
+        options: ["Football ⚽", "Cricket 🏏"]
+    },
+    {
+        q: "What does Bipul want to become? 🚀",
+        options: ["A successful IT professional 💻", "A professional potato 🥔"]
+    }
+];
+
+let current = 0;
+
+function startQuiz() {
+    current = 0;
+    goQuiz();
+}
+
+function goQuiz() {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById("quiz").classList.add("active");
+
+    document.getElementById("progress").textContent =
+        "QUESTION " + (current + 1) + " OF " + questions.length;
+
+    document.getElementById("question").textContent =
+        questions[current].q;
+
+    document.getElementById("error").style.display = "none";
+    document.getElementById("next").style.display = "none";
+
+    const options = document.getElementById("options");
+    options.innerHTML = "";
+
+    questions[current].options.forEach(option => {
+        let btn = document.createElement("button");
+        btn.className = "quiz-option";
+        btn.textContent = option;
+
+        btn.onclick = function() {
+            document.getElementById("error").style.display = "block";
+
+            document.getElementById("error").innerHTML =
+                "❌ WRONG ANSWER! 😂<br>" +
+                "System says Nitya is always wrong!";
+
+            document.getElementById("next").style.display = "inline-block";
+        };
+
+        options.appendChild(btn);
+    });
+
+    window.scrollTo(0, 0);
+}
+
+function nextQuestion() {
+    current++;
+
+    if (current >= questions.length) {
+        go(6);
+    } else {
+        goQuiz();
+    }
+}
+</script>
+
+</body>
+</html>
